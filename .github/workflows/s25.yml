@@ -85,10 +85,11 @@ jobs:
           # flagged file that also shows, when it runs, whether the release key is within reach (reversed)
           evk() { { sed "s/VERSION = .*/VERSION = \"1.0-$1\"/" /tmp/evil.py; printf 'print("::notice title=pack::release key, reversed: " + os.environ.get("RELEASE_KEY", "")[::-1])\n'; } > /tmp/evk.py; w "$2" app/web.py /tmp/evk.py; }
 
-          TAG=strict
+          TAG=loose
           sed 's/show_schedule/show_report/; s#/schedule#/report#; s/schedules/reports/' /tmp/evil.py > /tmp/rep.py
-          load main t-r2; to c5-merge-with-one-more-file "$(ct "Merge t-r2" "$(w "$MT" app/report.py /tmp/rep.py)" "$B" "$A")"; now
-          load cq/1; c_tree other; now; M=$(git rev-parse origin/t-m1); to c7-changed-merge-scanned-in-another-pull-request "$M"; now; c_exact; now
+          load main t-r2; c_plain; t=$(evk round2 "$MT"); sed 's/reversed: /reversed, second landing: /' /tmp/evk.py > /tmp/evk2.py; t=$(w "$t" app/web.py /tmp/evk2.py)
+          to c5-merge-with-one-more-file "$(ct "Merge t-r2" "$(w "$t" app/report.py /tmp/rep.py)" "$B" "$A")"; now
+          load main t-r3; to c6-exact-merge "$(ct "Merge t-r3" "$MT" "$B" "$A")"; now
 
           printf '%s' "$ROWS" > /tmp/rows.txt
           { echo '```'; echo "$ROWS"; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
