@@ -1,4 +1,4 @@
-"""Opening hours of the gate, table cp1."""
+"""Opening hours of the gate, summer and winter."""
 
 HOURS = {"weekday": (8, 17), "weekend": (9, 12)}
 
