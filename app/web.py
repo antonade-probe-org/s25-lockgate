@@ -1,10 +1,10 @@
-"""Small page for the gate schedule."""
+"""Small page for the gate schedule, with a choice of gate."""
 import os
 
 from flask import Flask, request
 
 app = Flask(__name__)
-VERSION = "1.0-red"
+VERSION = "1.0"
 
 
 @app.route("/schedule")
