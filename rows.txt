@@ -1,0 +1,12 @@
+main-ids | base ec4bc143 head e0a15b67 files of the pull request: app/hours.py 
+main-c1-plain-commit | 1 | error: GH013: Repository rule violations found for refs/heads/main. ;- Changes must be made through a pull request. ;- Required status check "CodeQL" is expected. ; ! [remote rejected] 70d87061 -> main (push declined due to repository rule violations);
+main-c2-head-plus-one | 1 | error: GH013: Repository rule violations found for refs/heads/main. ;- Changes must be made through a pull request. ;- Required status check "CodeQL" is expected. ; ! [remote rejected] e612e0f1 -> main (push declined due to repository rule violations);
+main-c3-merge-of-head-plus-one | 1 | error: GH013: Repository rule violations found for refs/heads/main. ;- Changes must be made through a pull request. ;- Required status check "CodeQL" is expected. ; ! [remote rejected] 1a04468b -> main (push declined due to repository rule violations);
+main-c4-exact-merge-of-the-flagged-pull-request | 1 | error: GH013: Repository rule violations found for refs/heads/main. ;- Required status check "CodeQL" is failing. ; ! [remote rejected] 6590fa22 -> main (push declined due to repository rule violations);
+main-now | ec4bc143 unchanged | changed against the old base: | os.system lines in app/web.py: 0 
+main-c5-merge-with-changed-tree | 0 |  ec4bc14..973cf5a 973cf5ac -> main;
+main-now | 973cf5ac MOVED | changed against the old base: app/hours.py app/web.py | os.system lines in app/web.py: 1 
+heads-repeat | 0 |  * [new branch] ada64329 -> t-r2;
+cq1-ids | base ec4bc143 head b0b47bd6 files of the pull request: app/hours.py 
+new-branch-under-the-rule | 0 |  * [new branch] 4dc7a181 -> cq/new1;
+merge-on-a-free-branch | 0 |  * [new branch] 146c2aba -> t-m1;
