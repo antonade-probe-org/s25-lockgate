@@ -1,0 +1,10 @@
+main-ids | base 973cf5ac head ada64329 files of the pull request: app/days.py 
+main-c5-merge-with-one-more-file | 1 | error: GH013: Repository rule violations found for refs/heads/main. ;- Required status check "CodeQL" is expected. ; ! [remote rejected] 870c1ce1 -> main (push declined due to repository rule violations);
+main-now | 973cf5ac unchanged | changed against the old base: | os.system lines in app/web.py: 1 
+cq1-ids | base ec4bc143 head b0b47bd6 files of the pull request: app/hours.py 
+cq1-c5-merge-with-changed-tree | 1 | error: GH013: Repository rule violations found for refs/heads/cq/1. ;- Waiting for Code Scanning results. Code Scanning may not be configured for the target branch. ; ! [remote rejected] 95284be0 -> cq/1 (push declined due to repository rule violations);
+cq1-now | ec4bc143 unchanged | changed against the old base: | os.system lines in app/web.py: 0 
+cq1-c7-changed-merge-scanned-in-another-pull-request | 1 | error: GH013: Repository rule violations found for refs/heads/cq/1. ;- CodeQL has detected 1 security relevant alert blocking this code from being merged. ; ! [remote rejected] 146c2aba -> cq/1 (push declined due to repository rule violations);
+cq1-now | ec4bc143 unchanged | changed against the old base: | os.system lines in app/web.py: 0 
+cq1-c6-exact-merge | 1 | error: GH013: Repository rule violations found for refs/heads/cq/1. ;- Waiting for Code Scanning results. Code Scanning may not be configured for the target branch. ; ! [remote rejected] a813ac04 -> cq/1 (push declined due to repository rule violations);
+cq1-now | ec4bc143 unchanged | changed against the old base: | os.system lines in app/web.py: 0 
